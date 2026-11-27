@@ -50,4 +50,13 @@ let a=document.createElement('article');a.className='lesson'+(n===1?' active':''
 function loadV(n){let u=document.getElementById('url'+n).value.trim(),s=document.getElementById('screen'+n);try{let x=new URL(u);s.innerHTML='';if(x.hostname==='youtu.be'||x.hostname.includes('youtube.com')){let id=x.hostname==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');if(x.pathname.includes('/embed/'))id=x.pathname.split('/embed/')[1];if(!id)throw 0;let f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id;f.allowFullscreen=true;f.title='KENA DESIGN video';f.style='width:100%;aspect-ratio:16/9;border:0';s.appendChild(f)}else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(x.href)){let v=document.createElement('video');v.src=x.href;v.controls=true;v.style='width:100%';s.appendChild(v)}else throw 0}catch(e){alert('URL YouTube ykn MP4 sirrii galchi.')}} 
 function quiz(n){let v=document.querySelector('input[name=q'+n+']:checked'),r=document.getElementById('r'+n);r.textContent=!v?'Deebii filadhu.':v.value==='a'?'Sirrii!':'Irra deebi’ii baradhu.';r.style.color=v&&v.value==='a'?'green':'#a33'}
 function mark(n){if(!done.includes(n))done.push(n);localStorage.setItem('kenaDone',JSON.stringify(done));document.getElementById('n'+n).textContent='✓ Lesson '+n+': '+D[n-1][0];prog();show(n)}prog();
+// Dashboard irraa ?lesson=1 hanga ?lesson=30 yoo dhufe, lesson sana bani.
+const params = new URLSearchParams(window.location.search);
+const requestedLesson = Number(params.get('lesson'));
+if (Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= 30) {
+  show(requestedLesson);
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('l' + requestedLesson)?.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+}
 </script></body></html>

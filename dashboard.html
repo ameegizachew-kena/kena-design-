@@ -547,7 +547,6 @@ const lessonTitles = {
 };
 
 /* COURSE CARD */
-
 function createCourseCard(course){
   const card = document.createElement("article");
   card.className = "card";
@@ -565,11 +564,24 @@ function createCourseCard(course){
   const button = document.createElement("button");
   button.className = "primary";
   button.textContent = "📚 Barnoota Bani";
+
   button.addEventListener("click",function(){
     showLessons(course.id);
   });
 
   card.append(icon,title,description,button);
+
+  // CapCut Course Video Editing waliin walqabsiisuu
+  if(course.id === "video editing"){
+    const capcutLink = document.createElement("a");
+    capcutLink.className = "btn";
+    capcutLink.href = "KENA_DESIGN_CapCut_Course_Android.html";
+    capcutLink.textContent = "🎬 CapCut Course (Android)";
+    capcutLink.style.marginTop = "10px";
+
+    card.appendChild(capcutLink);
+  }
+
   return card;
 }
 

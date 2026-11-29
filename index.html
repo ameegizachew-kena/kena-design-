@@ -874,6 +874,7 @@ const courses = [
 
 const courseGrid = document.getElementById("courseGrid");
 
+
 courseGrid.innerHTML = courses.map(function(course,index) {
   return `
     <article class="course">
@@ -894,13 +895,21 @@ courseGrid.innerHTML = courses.map(function(course,index) {
           }).join("")}
         </ul>
 
-        <a class="btn primary" style="width:100%;" href="login.html">
-          🔐 Login godhi
-        </a>
+        ${
+          index === 0
+          ? `<a class="btn primary" style="width:100%;"
+               href="./KENA-DESIGN-Video-Editing-Lesson-1-Full.html">
+               🎬 Video Editing – Lesson 1 Bani
+             </a>`
+          : `<a class="btn primary" style="width:100%;" href="login.html">
+               🔐 Login godhi
+             </a>`
+        }
       </div>
     </article>
   `;
 }).join("");
+
 
 document.querySelectorAll(".course-toggle").forEach(function(button) {
   button.addEventListener("click", function() {

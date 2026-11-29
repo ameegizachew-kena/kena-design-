@@ -885,22 +885,13 @@ function getLessonContent(courseId,title,number){
   };
 }
 
-function openLesson(courseId,number){
-  activeCourse = courseId;
-  activeLesson = number;
-
-  const titles = lessonTitles[courseId];
-  const title = titles && titles[number-1];
-
-  if(!title) return;
-
-  // Fuulota Lesson addaa jiran
+function openLesson(courseId, number) {
   const lessonPages = {
-    "graphic design":{
-      1:"lesson.html",
-      2:"lesson2.html",
-      3:"lesson3.html",
-      4:"lesson4.html"
+    "graphic design": {
+      1: "lesson.html",
+      2: "lesson2.html",
+      3: "lesson3.html",
+      4: "lesson4.html"
     },
 
     "video editing": {
@@ -908,13 +899,16 @@ function openLesson(courseId,number){
     }
   };
 
-  // Yoo fuulli addaa jiraate bani
-  const page = lessonPages[courseId]?.[number];
+  const page = lessonPages[normalize(courseId)]?.[number];
 
-  if(page){
+  if (page) {
     window.location.href = page;
     return;
   }
+
+  // Lesson pages hin qophoofneef viewer dashboard duraan jiru fayyadami.
+  showLesson(courseId, number);
+}
 
   // Lesson biroo dashboard keessatti bani
   hideAllMainSections();

@@ -1,1 +1,788 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KENA DESIGN - Student Dashboard</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f7fb;
+  color:#102a43;
+  line-height:1.6
+}
+
+header{
+  background:#fff;
+  padding:15px;
+  border-bottom:1px solid #dce6ee;
+  position:sticky;
+  top:0;
+  z-index:10
+}
+
+.nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px
+}
+
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#10a878}
+
+button,.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block
+}
+
+.logout{background:#ef4444;color:white}
+.primary{background:#10a878;color:white}
+
+.container{max-width:1100px;margin:auto;padding:22px 15px}
+
+.welcome,.section{
+  background:white;
+  border:1px solid #dce8f0;
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:22px
+}
+
+.welcome{
+  background:linear-gradient(120deg,#e8fbf3,#f0f8ff)
+}
+
+h1{font-size:25px;margin-bottom:8px}
+h2{font-size:21px;margin-bottom:12px}
+.muted{color:#63798d}
+
+.info{
+  background:white;
+  border:1px solid #dce8f0;
+  border-radius:9px;
+  padding:12px;
+  margin-top:12px;
+  overflow-wrap:anywhere
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px
+}
+
+.card{
+  border:1px solid #d7e5ee;
+  background:#f9fcff;
+  border-radius:13px;
+  padding:17px;
+  min-width:0
+}
+
+.icon{font-size:30px}
+.card h3{margin:5px 0}
+.card p{color:#63798d;margin-bottom:13px}
+
+.btn{background:#10a878;color:white}
+.btn:hover,.primary:hover{background:#087c59}
+
+.secondary{background:#e6f5ef;color:#087c59}
+
+.notice{
+  background:#fff8e6;
+  color:#76580b;
+  border:1px solid #f1dfa4;
+  border-radius:10px;
+  padding:13px;
+  margin-top:15px
+}
+
+.progress{margin-top:18px}
+.bar{
+  height:12px;
+  background:#dce7ee;
+  border-radius:20px;
+  overflow:hidden;
+  margin:9px 0
+}
+.fill{
+  height:100%;
+  width:0;
+  background:#10a878;
+  transition:width .3s
+}
+
+.hidden{display:none!important}
+
+footer{text-align:center;padding:25px;color:#71869a}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .welcome,.section{padding:16px}
+  h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">KENA <span>DESIGN</span></div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>👋 Baga nagaan dhuftan, <span id="welcomeName">Barataa!</span></h1>
+    <p>KENA DESIGN Learning Platform irratti barnoota kee itti fufi.</p>
+
+    <div class="info">
+      👤 <strong>Maqaa:</strong>
+      <span id="studentName">-</span>
+    </div>
+
+    <div class="info">
+      🎓 <strong>Course kee:</strong>
+      <span id="studentCourse">-</span>
+    </div>
+  </section>
+
+  <section class="section" id="courseSection">
+    <h2>📚 Course Koo</h2>
+    <p class="muted">Course kee filadhu; achii booda barnoota kee bani.</p>
+    <div class="grid" id="courseList"></div>
+  </section>
+
+  <section class="section hidden" id="lessonSection">
+    <button class="secondary" onclick="showCourses()">← Course Deebi'i</button>
+
+    <h2 id="courseTitle" style="margin-top:16px">Barnoota</h2>
+    <p class="muted" id="courseDescription"></p>
+
+    <div class="grid" id="lessonList" style="margin-top:18px"></div>
+
+    <div class="notice hidden" id="lessonNotice"></div>
+
+    <div class="progress">
+      <strong>📊 Progress Barnootaa</strong>
+      <div class="bar"><div class="fill" id="progressFill"></div></div>
+      <p class="muted" id="progressText">Barnoota kee jalqabi.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 KENA DESIGN • Learning Platform</footer>
+
+<script>
+function checkLogin(){
+  const loggedIn = localStorage.getItem("loggedIn");
+  const savedStudent = localStorage.getItem("student");
+
+  if(loggedIn !== "true" || !savedStudent){
+    location.href = "login.html";
+    return null;
+  }
+
+  try{
+    return JSON.parse(savedStudent);
+  }catch(e){
+    localStorage.removeItem("student");
+    localStorage.removeItem("loggedIn");
+    location.href = "login.html";
+    return null;
+  }
+}
+
+function normalize(value){
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g," ")
+    .replace(/\s+/g," ");
+}
+
+/* COURSE LIST */
+
+const courses = [
+  {
+    id:"graphic design",
+    title:"Graphic Design",
+    icon:"🎨",
+    description:"PixelLab, logo, flyer, poster fi business card."
+  },
+  {
+    id:"video editing",
+    title:"Video Editing",
+    icon:"🎬",
+    description:"Cutting, transitions, music, effects fi video editing."
+  },
+  {
+    id:"web design",
+    title:"Web Design",
+    icon:"🌐",
+    description:"HTML, CSS, JavaScript fi website design."
+  },
+  {
+    id:"digital marketing",
+    title:"Digital Marketing",
+    icon:"📱",
+    description:"Social media, content fi digital promotion."
+  },
+  {
+    id:"photography",
+    title:"Photography",
+    icon:"📸",
+    description:"Camera, lighting, portrait fi photo editing."
+  },
+  {
+    id:"flayer package",
+    title:"Flayer Package",
+    icon:"📰",
+    description:"Flyer, advertisement fi promotional design."
+  },
+  {
+    id:"youtube thumbnail",
+    title:"YouTube Thumbnail",
+    icon:"▶️",
+    description:"Thumbnail nama harkisu fi professional."
+  },
+  {
+    id:"poster design",
+    title:"Poster Design",
+    icon:"🖼️",
+    description:"Event, business fi promotional poster."
+  }
+];
+
+/* LESSON TITLES */
+
+const graphicLessons = [
+ "PixelLab Bu'uuraa",
+ "Font Haaraa Dabaluu",
+ "Logo Design Jalqabuu",
+ "Halluu Walitti Simsiisuu",
+ "Font fi Typography",
+ "Alignment fi Spacing",
+ "Background Design",
+ "Shapes fi Elements",
+ "Text Effects",
+ "Gradient Design",
+ "Suuraa Galchuu",
+ "Background Suuraa Haquu",
+ "Layers Fayyadamuu",
+ "Professional Logo Design",
+ "Business Card Design",
+ "YouTube Thumbnail Design",
+ "YouTube Channel Banner",
+ "Facebook Post Design",
+ "Instagram Post Design",
+ "Flyer Design",
+ "Event Poster Design",
+ "Wedding Invitation Design",
+ "Birthday Poster Design",
+ "Photo Manipulation",
+ "Double Exposure Effect",
+ "Product Advertisement",
+ "Brand Identity",
+ "Layout fi Composition",
+ "Project Hojiirra Oolchuu",
+ "Final Assignment"
+];
+
+const videoLessons = [
+ "Video Editing Bu'uuraa",
+ "CapCut Install fi Setup",
+ "Video Import Gochuu",
+ "Cut fi Trim",
+ "Video Walitti Qabuu",
+ "Music Dabaluu",
+ "Voice-over",
+ "Text fi Subtitle",
+ "Transitions",
+ "Video Effects",
+ "Slow Motion",
+ "Speed Ramp",
+ "Green Screen",
+ "Background Haquu",
+ "Color Correction",
+ "Cinematic Color Grading",
+ "Video Stabilization",
+ "Sound Effects",
+ "Audio Editing",
+ "Reels fi TikTok Video",
+ "YouTube Video Editing",
+ "Wedding Video Editing",
+ "Birthday Video Editing",
+ "Photo Slideshow",
+ "Logo Animation",
+ "Intro fi Outro",
+ "Export Settings",
+ "Professional Editing",
+ "Project Hojiirra Oolchuu",
+ "Final Assignment"
+];
+
+const flyerLessons = [
+ "Flyer Design Bu'uuraa",
+ "Canva fi PixelLab Setup",
+ "Flyer Layout",
+ "Halluu Filachuu",
+ "Font Filachuu",
+ "Suuraa Filachuu",
+ "Background Design",
+ "Text Effects",
+ "Business Flyer",
+ "Sale Promotion Flyer",
+ "Restaurant Flyer",
+ "Photography Flyer",
+ "Wedding Flyer",
+ "Birthday Flyer",
+ "Event Flyer",
+ "Community Event Flyer",
+ "School Advertisement",
+ "Product Advertisement",
+ "Social Media Flyer",
+ "Real Estate Flyer",
+ "Beauty Salon Flyer",
+ "Music Event Flyer",
+ "Professional Service Flyer",
+ "Image Manipulation",
+ "Logo fi Branding",
+ "Flyer 3D Effect",
+ "Flyer Printing",
+ "Resolution fi Export",
+ "Client Project",
+ "Final Assignment"
+];
+
+const webLessons = [
+ "HTML Bu'uuraa",
+ "HTML Tags",
+ "Headings fi Paragraphs",
+ "Links fi Images",
+ "Lists fi Tables",
+ "Forms",
+ "CSS Bu'uuraa",
+ "Colors fi Backgrounds",
+ "Fonts fi Text",
+ "Box Model",
+ "Margins fi Padding",
+ "Flexbox",
+ "CSS Grid",
+ "Responsive Design",
+ "Navigation Bar",
+ "Buttons",
+ "Cards",
+ "Website Layout",
+ "JavaScript Bu'uuraa",
+ "Variables",
+ "Functions",
+ "Events",
+ "Form Validation",
+ "DOM Bu'uuraa",
+ "Interactive Website",
+ "Website Security Bu'uuraa",
+ "Website Testing",
+ "Website Publishing",
+ "Project Hojiirra Oolchuu",
+ "Final Assignment"
+];
+
+const marketingLessons = [
+ "Digital Marketing Bu'uuraa",
+ "Target Audience",
+ "Branding",
+ "Content Planning",
+ "Content Creation",
+ "Social Media Marketing",
+ "Facebook Page",
+ "Instagram Marketing",
+ "TikTok Marketing",
+ "YouTube Marketing",
+ "Content Calendar",
+ "Copywriting",
+ "Hashtags",
+ "Audience Engagement",
+ "Customer Service",
+ "Product Promotion",
+ "Organic Marketing",
+ "Paid Advertising Bu'uuraa",
+ "Ad Objectives",
+ "Campaign Planning",
+ "Marketing Budget",
+ "Landing Pages",
+ "Email Marketing",
+ "WhatsApp Business",
+ "Analytics Bu'uuraa",
+ "Measuring Results",
+ "Marketing Strategy",
+ "Brand Growth",
+ "Campaign Project",
+ "Final Assignment"
+];
+
+const photographyLessons = [
+ "Photography Bu'uuraa",
+ "Camera Settings",
+ "Exposure",
+ "Aperture",
+ "Shutter Speed",
+ "ISO",
+ "Composition",
+ "Rule of Thirds",
+ "Lighting Bu'uuraa",
+ "Natural Light",
+ "Studio Lighting",
+ "Portrait Photography",
+ "Outdoor Photography",
+ "Product Photography",
+ "Wedding Photography",
+ "Event Photography",
+ "Background Selection",
+ "Focus fi Sharpness",
+ "Lens Bu'uuraa",
+ "Camera Angles",
+ "Photo Editing",
+ "Color Correction",
+ "Retouching Bu'uuraa",
+ "Photo Organization",
+ "Client Communication",
+ "Photography Branding",
+ "Portfolio Uumuu",
+ "Print Preparation",
+ "Practical Project",
+ "Final Assignment"
+];
+
+const thumbnailLessons = [
+ "Thumbnail Bu'uuraa",
+ "YouTube Thumbnail Size",
+ "Background Selection",
+ "Background Removal",
+ "Text Design",
+ "Font Selection",
+ "Color Contrast",
+ "Image Selection",
+ "Cutout Effect",
+ "Shadow Effects",
+ "Outline Effects",
+ "Face Expression",
+ "Composition",
+ "Visual Hierarchy",
+ "Curiosity in Design",
+ "Gaming Thumbnail",
+ "Educational Thumbnail",
+ "Vlog Thumbnail",
+ "News Thumbnail",
+ "Product Thumbnail",
+ "Photo Manipulation",
+ "Color Grading",
+ "Brand Consistency",
+ "Mobile Readability",
+ "A/B Testing Bu'uuraa",
+ "Thumbnail Templates",
+ "Export Settings",
+ "Client Brief",
+ "Practical Project",
+ "Final Assignment"
+];
+
+const posterLessons = [
+ "Poster Design Bu'uuraa",
+ "Poster Layout",
+ "Typography",
+ "Color Combination",
+ "Image Selection",
+ "Background Design",
+ "Visual Hierarchy",
+ "Event Poster",
+ "Business Poster",
+ "Promotion Poster",
+ "Concert Poster",
+ "Wedding Poster",
+ "Birthday Poster",
+ "School Poster",
+ "Community Event Poster",
+ "Product Poster",
+ "Sports Poster",
+ "Social Media Poster",
+ "Text Effects",
+ "Image Manipulation",
+ "Shapes fi Elements",
+ "Logo Placement",
+ "Spacing fi Alignment",
+ "Poster Branding",
+ "Print Resolution",
+ "Poster Export",
+ "Poster Mockup",
+ "Client Brief",
+ "Practical Project",
+ "Final Assignment"
+];
+
+const lessonTitles = {
+  "graphic design":graphicLessons,
+  "video editing":videoLessons,
+  "web design":webLessons,
+  "digital marketing":marketingLessons,
+  "photography":photographyLessons,
+  "flayer package":flyerLessons,
+  "youtube thumbnail":thumbnailLessons,
+  "poster design":posterLessons
+};
+
+/* COURSE CARD */
+
+function createLessonCard(courseId,title,index){
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = index === 29 ? "🏆" : "📘";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Lesson " + (index + 1) + " - " + title;
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Barnoota kana baradhu; ibsa fi hojii shaakala isaa hordofi.";
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.textContent = "📖 Baradhu →";
+
+  if(courseId === "video editing"){
+    link.href =
+      "KENA_DESIGN_CapCut_Course_Android.html?lesson=" +
+      (index + 1);
+
+  }else if(courseId === "graphic design" && index === 0){
+    link.href = "lesson.html";
+
+  }else if(courseId === "graphic design" && index === 1){
+    link.href = "lesson2.html";
+
+  }else if(courseId === "graphic design" && index === 2){
+    link.href = "lesson3.html";
+
+  }else{
+    link.href = "#";
+    link.addEventListener("click",function(event){
+      event.preventDefault();
+      alert(
+        "Lesson kanaaf fuulli barnootaa ammallee hin uumamne."
+      );
+    });
+  }
+
+  const completed = document.createElement("p");
+  completed.style.marginTop = "10px";
+
+  const key = completionKey(courseId,index + 1);
+
+  if(localStorage.getItem(key) === "true"){
+    completed.textContent = "✅ Barnoota kana xumurteetta.";
+  }
+
+  card.append(icon,heading,description,link,completed);
+  return card;
+}
+
+/* LESSON CARD */
+
+function createLessonCard(courseId,title,index){
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = index === 30 ? "🏆" : "📘";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Lesson " + (index + 1) + " - " + title;
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Barnoota kana baradhu; ibsa fi hojii shaakala isaa hordofi.";
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.textContent = "📖 Baradhu →";
+
+  /*
+    Linkiiwwan faayilii jiran qofaaf.
+    Lesson 1-4 Graphic Design irratti maqaa faayilii beekamaa fayyadama.
+    Lessonwwan biroo yeroo faayiliin isaanii uumamu walqabsiisuu qabda.
+  */
+
+  if(courseId === "graphic design" && index === 0){
+    link.href = "lesson.html";
+  }else if(courseId === "graphic design" && index === 1){
+    link.href = "lesson2.html";
+  }else if(courseId === "graphic design" && index === 2){
+    link.href = "lesson3.html";
+  }else{
+    link.href = "#";
+    link.addEventListener("click",function(event){
+      event.preventDefault();
+      alert(
+        "Lesson kanaaf fuulli barnootaa ammallee hin uumamne. " +
+        "Faayilii lesson kanaa uumuu qabda."
+      );
+    });
+  }
+
+  const completed = document.createElement("p");
+  completed.style.marginTop = "10px";
+
+  const key = completionKey(courseId,index + 1);
+
+  if(localStorage.getItem(key) === "true"){
+    completed.textContent = "✅ Barnoota kana xumurteetta.";
+  }
+
+  card.append(icon,heading,description,link,completed);
+  return card;
+}
+
+function completionKey(courseId,lessonNumber){
+  return "completed_" +
+    courseId.replace(/\s+/g,"_") +
+    "_lesson_" + lessonNumber;
+}
+
+/* DASHBOARD */
+
+function loadStudent(){
+  const student = checkLogin();
+  if(!student) return;
+
+  const name = student.fullname || "Barataa!";
+  const course = normalize(student.course);
+
+  document.getElementById("welcomeName").textContent = name;
+  document.getElementById("studentName").textContent = name;
+  document.getElementById("studentCourse").textContent =
+    student.course || "-";
+
+  const courseList = document.getElementById("courseList");
+  courseList.replaceChildren();
+
+  /*
+    Barataan course tokko qofa qaba yoo ta'e,
+    course isaa qofa agarsiisi.
+    Yoo admin course hedduu kenne, coursewwan sana agarsiisi.
+  */
+
+  const studentCourses = Array.isArray(student.courses)
+    ? student.courses.map(normalize)
+    : [course];
+
+  const availableCourses = courses.filter(function(item){
+    return studentCourses.includes(item.id);
+  });
+
+  if(availableCourses.length === 0){
+    const notice = document.createElement("div");
+    notice.className = "notice";
+    notice.textContent =
+      "Course kee hin beekamne. Admin waliin dubbadhu. " +
+      "Maqaan course sirrii ta'uu isaa mirkaneessi.";
+    courseList.appendChild(notice);
+    return;
+  }
+
+  availableCourses.forEach(function(item){
+    courseList.appendChild(createCourseCard(item));
+  });
+}
+
+/* LESSON LIST */
+
+function showLessons(courseId){
+  const titles = lessonTitles[courseId];
+  const course = courses.find(function(item){
+    return item.id === courseId;
+  });
+
+  if(!titles || !course) return;
+
+  document.getElementById("courseSection").classList.add("hidden");
+  document.getElementById("lessonSection").classList.remove("hidden");
+
+  document.getElementById("courseTitle").textContent =
+    "📚 " + course.title + " - Lesson 1–30";
+
+  document.getElementById("courseDescription").textContent =
+    course.description;
+
+  const list = document.getElementById("lessonList");
+  list.replaceChildren();
+
+  titles.forEach(function(title,index){
+    list.appendChild(createLessonCard(courseId,title,index));
+  });
+
+  document.getElementById("lessonNotice").classList.add("hidden");
+
+  updateProgress(courseId,titles.length);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showCourses(){
+  document.getElementById("lessonSection").classList.add("hidden");
+  document.getElementById("courseSection").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* PROGRESS */
+
+function updateProgress(courseId,total){
+  let completed = 0;
+
+  for(let i=1;i<=total;i++){
+    if(localStorage.getItem(completionKey(courseId,i)) === "true"){
+      completed++;
+    }
+  }
+
+  const percent = Math.round((completed / total) * 100);
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("progressText").textContent =
+    completed + " / " + total + " Lesson xumurteetta (" +
+    percent + "%).";
+}
+
+/* LOGOUT */
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("student");
+  location.href = "login.html";
+}
+
+window.addEventListener("DOMContentLoaded",loadStudent);
+</script>
+
+</body>
+</html>

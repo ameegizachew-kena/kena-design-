@@ -885,78 +885,69 @@ function getLessonContent(courseId,title,number){
   };
 }
 
-function openLesson(courseId,number){
+  function openLesson(courseId, number) {
   activeCourse = courseId;
   activeLesson = number;
 
   const titles = lessonTitles[courseId];
-  const title = titles && titles[number-1];
+  const title = titles && titles[number - 1];
 
-  if(!title) return;
+  if (!title) return;
 
-  // Fuulota Lesson addaa jiran
-  const lessonPages = {
-    "graphic design":{
-      1:"lesson.html",
-      2:"lesson2.html",
-      3:"lesson3.html",
-      4:"lesson4.html"
-    },
-
-    "video editing": {
-      1: "video-editing-lesson1.html"
-    }
-  };
-
-  // Yoo fuulli addaa jiraate bani
-  const page = lessonPages[courseId]?.[number];
-
-  if(page){
-    window.location.href = page;
+  // Video Editing Lesson 1
+  if (courseId === "video editing" && number === 1) {
+    window.location.href =
+      "./video-editing-lesson1.html";
     return;
   }
 
-  // Lesson biroo dashboard keessatti bani
+  // Graphic Design lessons
+  const lessonPages = {
+    "graphic design": {
+      1: "lesson.html",
+      2: "lesson2.html",
+      3: "lesson3.html",
+      4: "lesson4.html"
+    }
+  };
+
+  const page = lessonPages[courseId]?.[number];
+
+  if (page) {
+    window.location.href = "./" + page;
+    return;
+  }
+
+  // Lessons other than separate pages
   hideAllMainSections();
 
   document.getElementById("viewerSection")
     .classList.remove("hidden");
 
-  const content = getLessonContent(courseId,title,number);
+  const content = getLessonContent(courseId, title, number);
 
   document.getElementById("viewerNumber").textContent =
     "Lesson " + number + " / " + titles.length;
 
-  document.getElementById("viewerTitle").textContent =
-    title;
-
+  document.getElementById("viewerTitle").textContent = title;
   document.getElementById("viewerDescription").textContent =
     content.description;
-
   document.getElementById("viewerObjective").textContent =
     content.objective;
-
   document.getElementById("viewerContent").textContent =
     content.content;
-
   document.getElementById("viewerTask").textContent =
     content.task;
 
-  const completeButton =
-    document.getElementById("completeButton");
-
-  completeButton.textContent =
-    isCompleted(courseId,number)
+  document.getElementById("completeButton").textContent =
+    isCompleted(courseId, number)
       ? "✅ Xumurameera"
       : "✅ Lesson Xumureera";
 
   document.getElementById("viewerNotice")
     .classList.add("hidden");
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function nextLesson(){
   if(activeLesson<lessonTitles[activeCourse].length){

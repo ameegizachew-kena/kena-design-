@@ -78,17 +78,80 @@ button:active{transform:scale(.98)}
 input[type=radio],input[type=checkbox]{accent-color:var(--green)}
 .result{font-weight:bold;color:var(--green);margin-top:12px}
 .checklist label{display:block;padding:6px}
-.real-screenshot{
-width:100%;height:650px;border:1px solid var(--line);
-border-radius:12px;background:#eaf3fb
-}
 .caption{font-size:14px;color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted)}
+
+/* CapCut screenshot gallery */
+.capcut-gallery{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+margin:20px 0;
+}
+.capcut-shot{
+border:1px solid var(--line);
+background:#f8fbfe;
+border-radius:13px;
+padding:8px;
+cursor:zoom-in;
+overflow:hidden;
+}
+.capcut-shot img{
+width:100%;
+height:250px;
+object-fit:contain;
+display:block;
+background:#101820;
+border-radius:9px;
+}
+.capcut-shot p{
+font-size:14px;
+font-weight:bold;
+color:var(--navy);
+text-align:center;
+margin:9px 2px 4px;
+}
+.capcut-shot:active{transform:scale(.98)}
+#imageZoom{
+display:none;
+position:fixed;
+inset:0;
+z-index:99999;
+background:rgba(0,0,0,.96);
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+#imageZoom img{
+max-width:100%;
+max-height:88vh;
+object-fit:contain;
+border-radius:10px;
+}
+#imageZoom button{
+position:absolute;
+top:15px;
+right:15px;
+width:44px;
+height:44px;
+padding:0;
+border-radius:50%;
+background:white;
+color:#102f50;
+font-size:28px;
+}
 @media(max-width:650px){
 .steps{grid-template-columns:1fr}
 .panel{padding:16px}
-.real-screenshot{height:480px}
+.capcut-gallery{grid-template-columns:1fr 1fr;gap:9px}
+.capcut-shot{padding:6px}
+.capcut-shot img{height:190px}
+.capcut-shot p{font-size:12px}
 }
+@media(max-width:360px){
+.capcut-gallery{grid-template-columns:1fr}
+.capcut-shot img{height:240px}
+}
+footer{text-align:center;padding:25px;color:var(--muted)}
 </style>
 </head>
 
@@ -165,29 +228,69 @@ Fakkeenya: Suuraa sadii fi viidiyoo tokko filattee CapCut keessatti galchita. Is
 </div>
 </section>
 
-<section class="panel">
+<!-- PDF section removed and replaced with image gallery -->
+<section class="panel" id="capcutScreenshots">
 <h2>📸 3. Suuraawwan Dhugaa CapCut Mobile</h2>
 <p>
-Suuraawwan armaan gadii screenshot CapCut Mobile saddeet of keessaa qabu.
-Fuula PDF keessatti New Project, Media Selection, Trim, Split,
-Audio, Text, Filters fi Export agarsiisu.
+Suuraawwan kun interface CapCut Mobile fi meeshaalee editing
+agarsiisu. Suuraa tokko tuqi; guddatee siif mul'ata.
 </p>
 
-<iframe
-class="real-screenshot"
-src="https://fachc.org/wp-content/uploads/2024/11/CHC-Employee-Recruitment-Toolkit.pdf#page=14&view=FitH"
-title="CapCut Mobile real screenshots instructional page"
-loading="lazy">
-</iframe>
+<div class="capcut-gallery">
+
+<div class="capcut-shot" onclick="zoomImage(this.querySelector('img').src)">
+<img
+src="https://p16-seeyou-useast8.capcutcdn-us.com/tos-useast8-i-2zwwjm3azk-tx2/9604bfc06cda4e088117763d753ae581~tplv-2zwwjm3azk-compress%3Aq75.image"
+alt="CapCut editing timeline and Split screenshot"
+loading="lazy"
+onerror="this.style.display='none'">
+<p>01. Editing Timeline fi Split</p>
+</div>
+
+<div class="capcut-shot" onclick="zoomImage(this.querySelector('img').src)">
+<img
+src="https://p16-capcut-cms-sg-useast5.capcutcdn-us.com/tos-useast5-i-6rr7idwo9f-tx/1721272103351.image~tplv-6rr7idwo9f-image.image"
+alt="CapCut Audio editing screenshot"
+loading="lazy"
+onerror="this.style.display='none'">
+<p>02. Audio Editing</p>
+</div>
+
+<div class="capcut-shot" onclick="zoomImage(this.querySelector('img').src)">
+<img
+src="https://p16-capcut-cms-sg-useast5.capcutcdn-us.com/tos-useast5-i-6rr7idwo9f-tx/6e921da38796435cada2b22c2b6b7530~tplv-6rr7idwo9f-image.image"
+alt="CapCut Text editing screenshot"
+loading="lazy"
+onerror="this.style.display='none'">
+<p>03. Text fi Text Overlay</p>
+</div>
+
+<div class="capcut-shot" onclick="zoomImage(this.querySelector('img').src)">
+<img
+src="https://p16-seeyou-useast8.capcutcdn-us.com/tos-useast8-i-2zwwjm3azk-tx2/d710d347a3164a599e934fa2fd36e5d7~tplv-2zwwjm3azk-compress%3Aq75.image"
+alt="CapCut video preview and timeline screenshot"
+loading="lazy"
+onerror="this.style.display='none'">
+<p>04. Preview fi Timeline</p>
+</div>
+
+</div>
 
 <p class="caption">
-Suuraawwan screenshot CapCut Mobile irraa fudhataman; madda isaanii PDF keessatti fuula 14.
+Suuraawwan madda CapCut irraa argaman. Bifa menu fi bakka meeshaalee version app irratti hundaa'uun xiqqoo garaagarummaa qabaachuu danda'a.
 </p>
 
-<div class="warning">
-Yoo PDF bilbila kee irratti hin mul'anne, browser kee keessatti PDF display hayyamamuu isaa mirkaneessi. Internet barbaachisa.
+<div class="callout">
+<b>Akka itti fayyadamtu:</b> Suuraa tokko tuqi; guddisuun ilaali. Erga ilaallee booda mallattoo × tuqiitii gara barnootaatti deebi'i.
 </div>
 </section>
+
+<!-- Zoom viewer -->
+<div id="imageZoom" onclick="closeZoom()">
+<button type="button" aria-label="Close image"
+onclick="event.stopPropagation();closeZoom()">×</button>
+<img id="zoomedImage" src="" alt="CapCut screenshot enlarged">
+</div>
 
 <section class="panel">
 <h2>📱 4. CapCut Home Screen</h2>
@@ -387,67 +490,37 @@ Video ofii keetii ykn kan itti fayyadamuuf hayyamame fayyadami. Fakkeenyaaf kita
 <footer>© 2026 KENA DESIGN • Learn • Practice • Create</footer>
 
 <script>
-const questions=[
-{
-q:"1. CapCut maalif fayyada?",
-a:["Video gulaaluuf","Bilbila charge gochuuf","Contacts kuusuuf"],
-c:0
-},
-{
-q:"2. New Project maal godha?",
-a:["App cufa","Project haaraa jalqaba","Internet cufa"],
-c:1
-},
-{
-q:"3. Preview Window maal agarsiisa?",
-a:["Password","Contacts","Viidiyoo gulaalamaa jiru"],
-c:2
-},
-{
-q:"4. Timeline maalif fayyada?",
-a:["Clip tartiibaan kaa'uuf","App buusuuf","Bilbila cufuuf"],
-c:0
-},
-{
-q:"5. Clip jechuun maal?",
-a:["Maqaa bilbilaa","Kutaa viidiyoo","Password"],
-c:1
-},
-{
-q:"6. Playhead maal agarsiisa?",
-a:["Maqaa app","Halluu video","Bakka yeroo amma jiru"],
-c:2
-},
-{
-q:"7. Audio maalif fayyada?",
-a:["Sagalee dabaluu","Text barreessuu","Suuraa filachuu"],
-c:0
-},
-{
-q:"8. Text maalif fayyada?",
-a:["Video taphachiisuu","Barreeffama dabaluu","Project haquu"],
-c:1
-},
-{
-q:"9. Stickers maalif fayyada?",
-a:["Internet cufuuf","Video export gochuuf","Mallattoo dabaluu"],
-c:2
-},
-{
-q:"10. Filters maal jijjiira?",
-a:["Bifa fi halluu video","Maqaa bilbilaa","Password"],
-c:0
-},
-{
-q:"11. Clip filachuuf maal goona?",
-a:["Bilbila cufna","Timeline irratti tuqna","App haquna"],
-c:1
-},
-{
-q:"12. Toolbar jechuun maal?",
-a:["Gallery bilbilaa","Maqaa project","Tarree meeshaalee hojii"],
-c:2
+function zoomImage(imageSrc){
+const viewer=document.getElementById("imageZoom");
+const image=document.getElementById("zoomedImage");
+image.src=imageSrc;
+viewer.style.display="flex";
+document.body.style.overflow="hidden";
 }
+
+function closeZoom(){
+document.getElementById("imageZoom").style.display="none";
+document.getElementById("zoomedImage").src="";
+document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape")closeZoom();
+});
+
+const questions=[
+{q:"1. CapCut maalif fayyada?",a:["Video gulaaluuf","Bilbila charge gochuuf","Contacts kuusuuf"],c:0},
+{q:"2. New Project maal godha?",a:["App cufa","Project haaraa jalqaba","Internet cufa"],c:1},
+{q:"3. Preview Window maal agarsiisa?",a:["Password","Contacts","Viidiyoo gulaalamaa jiru"],c:2},
+{q:"4. Timeline maalif fayyada?",a:["Clip tartiibaan kaa'uuf","App buusuuf","Bilbila cufuuf"],c:0},
+{q:"5. Clip jechuun maal?",a:["Maqaa bilbilaa","Kutaa viidiyoo","Password"],c:1},
+{q:"6. Playhead maal agarsiisa?",a:["Maqaa app","Halluu video","Bakka yeroo amma jiru"],c:2},
+{q:"7. Audio maalif fayyada?",a:["Sagalee dabaluu","Text barreessuu","Suuraa filachuu"],c:0},
+{q:"8. Text maalif fayyada?",a:["Video taphachiisuu","Barreeffama dabaluu","Project haquu"],c:1},
+{q:"9. Stickers maalif fayyada?",a:["Internet cufuuf","Video export gochuuf","Mallattoo dabaluu"],c:2},
+{q:"10. Filters maal jijjiira?",a:["Bifa fi halluu video","Maqaa bilbilaa","Password"],c:0},
+{q:"11. Clip filachuuf maal goona?",a:["Bilbila cufna","Timeline irratti tuqna","App haquna"],c:1},
+{q:"12. Toolbar jechuun maal?",a:["Gallery bilbilaa","Maqaa project","Tarree meeshaalee hojii"],c:2}
 ];
 
 const quiz=document.getElementById("quiz");

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="om">
 <head>
@@ -85,9 +86,6 @@ function createCourseCard(course){
  const desc=document.createElement("p");desc.textContent=course.description;
  const button=document.createElement("button");button.className="primary";button.textContent="📚 Barnoota Bani";button.onclick=()=>showLessons(course.id);
  card.append(icon,title,desc,button);
- if(course.id==="video editing"){
-  const cap=document.createElement("a");cap.className="btn";cap.href="KENA_DESIGN_CapCut_Course_Android.html";cap.textContent="🎬 CapCut Course (Android)";cap.style.marginTop="10px";cap.style.marginLeft="6px";card.appendChild(cap);
- }
  return card;
 }
 function createLessonCard(courseId,title,index){
@@ -96,8 +94,15 @@ function createLessonCard(courseId,title,index){
  const heading=document.createElement("h3");heading.textContent="Lesson "+(index+1)+" - "+title;
  const desc=document.createElement("p");desc.textContent="Barnoota kana baradhu; ibsa fi hojii shaakala isaa hordofi.";
  const link=document.createElement("a");link.className="btn";link.textContent="📖 Baradhu →";
- if(courseId==="video editing"){
-  link.href="KENA_DESIGN_CapCut_Course_Android.html?lesson="+(index+1);
+
+ if(courseId==="video editing" && index===0){
+  link.href="./KENA-DESIGN-Video-Editing-Lesson-1-Full.html";
+ }else if(courseId==="video editing"){
+  link.href="#";
+  link.addEventListener("click",e=>{
+   e.preventDefault();
+   alert("Lesson kanaaf fuulli barnootaa ammallee hin uumamne.");
+  });
  }else if(courseId==="graphic design"&&index===0){link.href="lesson.html"}
  else if(courseId==="graphic design"&&index===1){link.href="lesson2.html"}
  else if(courseId==="graphic design"&&index===2){link.href="lesson3.html"}

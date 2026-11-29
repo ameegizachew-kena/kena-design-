@@ -1,1204 +1,673 @@
 <!DOCTYPE html>
 <html lang="om">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
-<title>KENA DESIGN | Graphic Design Lesson 1</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#07111f;
-  color:#f4f7fb;
-  font-family:Arial,sans-serif;
-  line-height:1.75;
-}
-header{
-  background:linear-gradient(130deg,#101c30,#063d42);
-  text-align:center;
-  padding:35px 15px;
-  border-bottom:2px solid #32d583;
-}
-header h1{color:#32d583;margin:0;font-size:30px}
-header p{color:#d0dce8}
-.container{max-width:950px;margin:auto;padding:15px}
-.card{
-  background:#101c2c;
-  border:1px solid #263d53;
-  border-radius:17px;
-  padding:22px;
-  margin:20px 0;
-}
-h2{color:#32d583;margin-top:0}
-h3{color:#8de8b5}
-p,li{color:#dce5ef}
-.badge{
-  display:inline-block;
-  background:#32d583;
-  color:#06111d;
-  padding:4px 12px;
-  border-radius:20px;
-  font-weight:bold;
-}
-.tool{
-  background:#0a1727;
-  border-left:4px solid #32d583;
-  padding:15px;
-  margin:14px 0;
-  border-radius:10px;
-}
-.note{
-  background:#123c36;
-  border:1px solid #32d583;
-  padding:14px;
-  border-radius:10px;
-  margin:14px 0;
-}
-.warning{
-  background:#422b17;
-  border-left:4px solid #f5b942;
-  padding:13px;
-  border-radius:9px;
-}
-.video{
-  position:relative;
-  padding-bottom:56.25%;
-  height:0;
-  overflow:hidden;
-  border-radius:12px;
-}
-.video iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-}
-button,.btn{
-  display:inline-block;
-  border:0;
-  border-radius:10px;
-  padding:12px 18px;
-  margin:5px 3px;
-  background:#32d583;
-  color:#06111d;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-}
-.btn-blue{background:#2385ed;color:white}
-.btn-orange{background:#f5b942;color:#111}
-button:hover,.btn:hover{opacity:.85}
-.screenshot{
-  position:relative;
-  margin:18px 0;
-  border:2px solid #32d583;
-  border-radius:12px;
-  overflow:hidden;
-  cursor:zoom-in;
-}
-.screenshot img{
-  width:100%;
-  display:block;
-  height:auto;
-  background:#07111f;
-}
-.image-caption{
-  background:#0b2532;
-  color:#a9f3ce;
-  padding:10px;
-  font-size:14px;
-}
-.arrow-note{
-  background:#102d42;
-  padding:12px;
-  border-radius:10px;
-  margin:10px 0;
-}
-.arrow-note b{color:#69d9ff}
-.step{
-  padding:10px;
-  border-bottom:1px solid #263d53;
-}
-.step:last-child{border:0}
-.assignment{
-  background:linear-gradient(140deg,#102a42,#102e2b);
-  border:1px solid #32d583;
-}
-.poster{
-  background:#071bda;
-  color:white;
-  min-height:280px;
-  border:8px solid white;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:20px;
-  position:relative;
-  overflow:hidden;
-}
-.poster h2{color:white;font-size:34px;margin:0}
-.poster p{color:white;font-weight:bold}
-.poster:before,.poster:after{
-  content:"";
-  width:100px;
-  height:100px;
-  border:12px solid black;
-  background:white;
-  border-radius:50%;
-  position:absolute;
-}
-.poster:before{top:-55px;right:-55px}
-.poster:after{bottom:-55px;left:-55px}
-.quiz-question{
-  background:#0a1727;
-  padding:15px;
-  margin:14px 0;
-  border-radius:10px;
-  border:1px solid #263d53;
-}
-.quiz-question label{
-  display:block;
-  padding:7px;
-  cursor:pointer;
-  color:#dce5ef;
-}
-.quiz-question input{margin-right:8px}
-#quizResult{
-  margin-top:18px;
-  padding:15px;
-  border-radius:10px;
-  display:none;
-  background:#123c36;
-}
-.progress{
-  height:10px;
-  background:#263d53;
-  border-radius:20px;
-  overflow:hidden;
-}
-.progress div{
-  height:100%;
-  width:0%;
-  background:#32d583;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:#000e;
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
-.modal.show{display:flex}
-.modal img{
-  max-width:96vw;
-  max-height:90vh;
-  object-fit:contain;
-}
-.close{
-  position:absolute;
-  top:8px;
-  right:20px;
-  font-size:42px;
-  color:white;
-  cursor:pointer;
-}
-footer{
-  text-align:center;
-  color:#8fa4b9;
-  padding:30px 10px;
-}
-@media(max-width:600px){
-  .container{padding:10px}
-  .card{padding:15px}
-  header h1{font-size:25px}
-  .poster h2{font-size:26px}
-}
-</style>
+  <title>Lesson 1 - PixelLab | KENA DESIGN</title>
+
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:Arial,sans-serif;
+      background:#07111d;
+      color:#fff;
+      line-height:1.7;
+    }
+
+    header{
+      background:#0b1724;
+      padding:18px 20px;
+      border-bottom:1px solid #16e0a5;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+    }
+
+    .logo{
+      color:#16e0a5;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .menu a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:15px;
+      font-size:14px;
+    }
+
+    .menu a:hover{
+      color:#16e0a5;
+    }
+
+    .hero{
+      text-align:center;
+      padding:55px 20px;
+      background:linear-gradient(135deg,#0b1c2d,#07111d);
+    }
+
+    .tag{
+      color:#16e0a5;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    h1{
+      font-size:38px;
+      margin:10px 0;
+    }
+
+    .hero p{
+      color:#c8d5df;
+      max-width:700px;
+      margin:10px auto;
+    }
+
+    .container{
+      max-width:1000px;
+      margin:auto;
+      padding:25px 18px;
+    }
+
+    section{
+      margin-bottom:30px;
+    }
+
+    .card{
+      background:#0d1d2e;
+      border:1px solid #17334b;
+      border-radius:18px;
+      padding:25px;
+      margin-bottom:22px;
+    }
+
+    h2{
+      color:#16e0a5;
+      margin-bottom:15px;
+    }
+
+    h3{
+      color:#fff;
+      margin-bottom:8px;
+    }
+
+    p{
+      color:#c8d5df;
+    }
+
+    ul,ol{
+      padding-left:25px;
+      color:#c8d5df;
+    }
+
+    li{
+      margin:8px 0;
+    }
+
+    .video{
+      position:relative;
+      width:100%;
+      padding-bottom:56.25%;
+      height:0;
+      overflow:hidden;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+    .video iframe{
+      position:absolute;
+      width:100%;
+      height:100%;
+      left:0;
+      top:0;
+      border:0;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:bold;
+      margin:8px 5px 0 0;
+      cursor:pointer;
+      border:none;
+    }
+
+    .primary{
+      background:#16e0a5;
+      color:#06111b;
+    }
+
+    .secondary{
+      background:#18334a;
+      color:#fff;
+    }
+
+    .btn:hover{
+      opacity:.85;
+    }
+
+    .tool{
+      background:#091827;
+      border-left:4px solid #16e0a5;
+      padding:15px;
+      margin:12px 0;
+      border-radius:10px;
+    }
+
+    .tool strong{
+      color:#16e0a5;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:15px;
+      margin-top:15px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:14px;
+      border:1px solid #1d405b;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.02);
+    }
+
+    .assignment{
+      border:2px solid #16e0a5;
+      background:#0b1c2b;
+    }
+
+    .assignment ul{
+      margin-top:10px;
+    }
+
+    .lesson-next{
+      max-width:900px;
+      margin:30px auto;
+      padding:30px;
+      text-align:center;
+      background:#0d1d2e;
+      border:2px solid #16e0a5;
+      border-radius:22px;
+    }
+
+    .lesson-next h2{
+      margin:10px 0;
+      color:#fff;
+    }
+
+    .lesson-next p{
+      color:#c8d5df;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px 15px;
+      color:#8da1b2;
+      border-top:1px solid #17334b;
+      margin-top:30px;
+    }
+
+    /* IMAGE MODAL */
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.9);
+      z-index:999;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .modal img{
+      max-width:95%;
+      max-height:90vh;
+      border-radius:12px;
+    }
+
+    .close{
+      position:absolute;
+      top:15px;
+      right:25px;
+      color:#fff;
+      font-size:38px;
+      cursor:pointer;
+    }
+
+    @media(max-width:600px){
+      h1{
+        font-size:29px;
+      }
+
+      h2{
+        font-size:23px;
+      }
+
+      .card{
+        padding:18px;
+      }
+
+      .menu a{
+        margin-left:7px;
+        font-size:12px;
+      }
+
+      .gallery{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🎓 KENA DESIGN</h1>
-  <p>Graphic Design Course — Lesson 1</p>
-  <span class="badge">PixelLab Tools and Features</span>
-  <p>Learn • Create • Design</p>
+  <div class="nav">
+    <div class="logo">KENA DESIGN</div>
+
+    <div class="menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="lesson.html">Lesson 1</a>
+      <a href="lesson2.html">Lesson 2</a>
+    </div>
+  </div>
 </header>
 
-<main class="container">
-
-<!-- INTRODUCTION -->
-<section class="card">
-<h2>🎯 Lesson 1 — Kaayyoo Barnootaa</h2>
-
-<p>
-Lesson kana keessatti bu'uura Graphic Design, PixelLab,
-tools fi features isaa, akkasumas poster salphaa hojjechuu baratta.
-</p>
-
-<h3>Barnoota kana booda:</h3>
-<ul>
-<li>Graphic Design maal akka ta'e ni hubatta.</li>
-<li>PixelLab keessatti tools barbaachisoo ni beeyta.</li>
-<li>Text, Font, Color fi Background fayyadamuu ni dandeessa.</li>
-<li>Shape fi Image gara design keetti dabalu ni dandeessa.</li>
-<li>Design kee PNG ykn JPG godhanii export gochuu ni dandeessa.</li>
-</ul>
-</section>
-
-<!-- VIDEO -->
-<section class="card">
-<h2>🎬 Video Lesson 1</h2>
-<p>Video kana ilaali; sana booda note armaan gadii dubbisi.</p>
-
-<div class="video">
-<iframe
-src="https://www.youtube.com/embed/OuPJGRQSt3k"
-title="KENA DESIGN PixelLab Lesson 1"
-allowfullscreen>
-</iframe>
-</div>
-</section>
-
-<!-- GRAPHIC DESIGN -->
-<section class="card">
-<h2>🎨 1. Graphic Design jechuun maal?</h2>
-
-<p>
-Graphic Design jechuun barruu (Text), halluu (Color),
-suuraa (Image), boca (Shape) fi qindaa'ina (Layout)
-fayyadamuun ergaa tokko karaa mul'ataatiin nama biraatti dabarsuudha.
-</p>
-
-<h3>Fakkeenya Graphic Design:</h3>
-<ul>
-<li>Poster Design</li>
-<li>Logo Design</li>
-<li>Flyer Design</li>
-<li>Social Media Post</li>
-<li>YouTube Thumbnail</li>
-<li>Banner Design</li>
-</ul>
-
-<div class="note">
-<b>Yaadadhu:</b> Graphic Design bareedina qofa miti.
-Ergaan design keessa jiru ifa ta'ee dubbifamuu qaba.
-</div>
-</section>
-
-<!-- PIXELLAB -->
-<section class="card">
-<h2>📱 2. PixelLab jechuun maal?</h2>
-
-<p>
-PixelLab application Android irratti argamuudha.
-Barruu, suuraa, shapes, background fi effects fayyadamuun
-poster, logo salphaa fi social media design hojjechuuf nu gargaara.
-</p>
-
-<p><b>PixelLab keessatti:</b></p>
-<ul>
-<li>Text dabaluun ni danda'ama.</li>
-<li>Font jijjiiruun ni danda'ama.</li>
-<li>Halluu fi background jijjiiruun ni danda'ama.</li>
-<li>Suuraa gallery irraa galchuun ni danda'ama.</li>
-<li>Shadow, Stroke fi 3D effects fayyadamuun ni danda'ama.</li>
-<li>Design xumurame PNG/JPG gochuun ni danda'ama.</li>
-</ul>
-
-<a class="btn" target="_blank" rel="noopener"
-href="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab">
-📲 PixelLab Install Godhi
-</a>
-</section>
-
-<!-- INTERFACE -->
-<section class="card">
-<h2>🧭 3. PixelLab Interface — Bakka Tools</h2>
-
-<p>
-PixelLab yeroo banuu screen isaa kutaa adda addaatti qoodama.
-Kutaan tokkoon tokkoon hojii addaa qaba.
-</p>
-
-<div class="tool">
-<h3>1. Top Bar — Gubbaa</h3>
-<p>
-Bakka mallattooleen hojii gubbaa jiranidha.
-Fakkeenyaaf: Plus (+), Save, Share, Undo, Redo,
-Grid fi Layers.
-</p>
-<div class="arrow-note">
-<b>→ Gubbaa bitaa:</b> Plus (+) — Text, Sticker, Shapes,
-Gallery fi Draw dabaluuf.
-<br>
-<b>→ Gubbaa gidduu:</b> Save fi Share — hojii kuusuu ykn qooduu.
-<br>
-<b>→ Gubbaa mirgaa:</b> Menu (⋮) — Export, Image Size fi
-filannoowwan biroo.
-<br>
-<b>→ Mallattoo Layers:</b> Objects design keessa jiran agarsiisa.
-</div>
-</div>
-
-<div class="tool">
-<h3>2. Canvas — Bakka Design</h3>
-<p>
-Canvas jechuun bakka hojii design kee itti hojjetuudha.
-Barruu, suuraa, background fi shapes achi irratti mul'atu.
-</p>
-</div>
-
-<div class="tool">
-<h3>3. Bottom Tools — Jala</h3>
-<p>
-Object tokko filattee yeroo tuqxu tools isaa gadii irratti mul'atu.
-Fakkeenyaaf Text filatte yoo ta'e, font, color, size fi shadow ni argita.
-</p>
-</div>
-
-<div class="tool">
-<h3>4. Layers / Objects</h3>
-<p>
-Layers jechuun wantoota design kee keessa jiran tartiibaan agarsiisa.
-Text, shape fi suuraa tokko tokkoon filachuu,
-dhoksuu, qulqulleessuu ykn bakka isaanii jijjiiruu dandeessa.
-</p>
-</div>
-</section>
-
-<!-- PLUS MENU -->
-<section class="card">
-<h2>➕ 4. Plus (+) Menu — Wantoota Haaraa Dabalu</h2>
-
-<p>
-Mallattoo <b>+</b> gubbaa bitaa irratti argamu tuqi.
-Menu wantoota gara design keetti dabaltu siif bana.
-</p>
-
-<div class="screenshot">
-<img src="assets/pixellab-01.png"
-alt="PixelLab plus menu"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 1 — Plus (+) menu. Suuraa guddisuuf cuqaasi.
-</div>
-</div>
-
-<div class="arrow-note">
-<b>→ + → Text:</b> Barruu haaraa dabala.
-<br>
-<b>→ + → Current Date:</b> Guyyaa ammaa dabala.
-<br>
-<b>→ + → Sticker:</b> Sticker fi mallattoolee dabala.
-<br>
-<b>→ + → Shapes:</b> Circle, Square, Rectangle fi bocawwan biroo dabala.
-<br>
-<b>→ + → From Gallery:</b> Suuraa bilbila kee keessaa galcha.
-<br>
-<b>→ + → Draw:</b> Harka keetiin sarara ykn fakkii kaasuuf.
-</div>
-
-<h3>Shaakala gabaabaa</h3>
-<ol>
-<li>PixelLab bani.</li>
-<li>Mallattoo Plus (+) tuqi.</li>
-<li>Text filadhu.</li>
-<li>“KENA DESIGN” barreessi.</li>
-<li>Done tuqi.</li>
-</ol>
-</section>
-
-<!-- THREE DOTS -->
-<section class="card">
-<h2>⋮ 5. Three Dots Menu — Filannoowwan Dabalataa</h2>
-
-<p>
-Mallattoo tuqaalee sadii gubbaa mirgaa irratti argamu tuqi.
-Filannoowwan hojii PixelLab dabalataa siif bana.
-</p>
-
-<div class="screenshot">
-<img src="assets/pixellab-02.png"
-alt="PixelLab three dots menu"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 2 — Three Dots Menu. Suuraa guddisuuf cuqaasi.
-</div>
-</div>
-
-<div class="tool">
-<h3>Filannoowwan Menu (⋮)</h3>
-<p><b>1. Use image from gallery</b></p>
-<p>Suuraa gallery bilbila kee keessaa filachuuf fayyada.</p>
-
-<p><b>2. Fullscreen</b></p>
-<p>Screen guutuu fayyadamuuf gargaara.</p>
-
-<p><b>3. Use image from camera</b></p>
-<p>Kaameraadhaan suuraa haaraa kaasuuf fayyada.</p>
-
-<p><b>4. Export Image</b></p>
-<p>Design kee suuraa xumurame godhee baasuu.</p>
-
-<p><b>5. Image Size</b></p>
-<p>Bal'ina fi dheerina canvas jijjiiruuf fayyada.</p>
-
-<p><b>6. Contact us / Report Bug</b></p>
-<p>Rakkoo appii gabaasuuf ykn qunnamuuf.</p>
-
-<p><b>7. Tutorials</b></p>
-<p>Barnoota PixelLab dabalataa ilaaluuf.</p>
-
-<p><b>8. Recover Autosave</b></p>
-<p>Hojii ofumaan kuufame deebisanii argachuuf.</p>
-
-<p><b>9. Open .plp file</b></p>
-<p>Project PixelLab duraan kuufame banuuf.</p>
-
-<p><b>10. About</b></p>
-<p>Odeeffannoo waa'ee application ilaaluuf.</p>
-
-<p><b>11. Exit</b></p>
-<p>Application keessaa bahuuf.</p>
-</div>
-
-<div class="note">
-<b>→ Tartiiba Export:</b>
-Menu (⋮) → Export Image → Format PNG/JPG filadhu
-→ Save to Gallery.
-</div>
-</section>
-
-<!-- TEXT TOOLS -->
-<section class="card">
-<h2>🔤 6. Text Tools — Barruu Gulaaluu</h2>
-
-<p>
-Text tokko design irratti dabaltu, sana booda barruu sana tuquun
-mallattoo pencil ykn Edit fayyadamuun gulaaluu dandeessa.
-</p>
-
-<div class="screenshot">
-<img src="assets/pixellab-03.png"
-alt="PixelLab selected text controls"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 3 — Text filatame. Bottom tools irraa gulaali.
-</div>
-</div>
-
-<div class="arrow-note">
-<b>→ Text filadhu:</b> Barruu irratti cuqaasi.
-<br>
-<b>→ Edit:</b> Barruu jijjiiri.
-<br>
-<b>→ Delete:</b> Barruu haqi.
-<br>
-<b>→ Copy:</b> Barruu sana baay'isi.
-<br>
-<b>→ To Front:</b> Gara fuulduraatti fidi.
-<br>
-<b>→ To Back:</b> Gara duubaatti ergi.
-</div>
-
-<h3>Text maaliif barbaachisa?</h3>
-<ul>
-<li>Mata-duree (Title) barreessuuf.</li>
-<li>Maqaa brand barreessuuf.</li>
-<li>Ergaa poster keessa jiru ibsuuf.</li>
-<li>Odeeffannoo design irratti dabaluuf.</li>
-</ul>
-</section>
-
-<!-- POSITION -->
-<section class="card">
-<h2>📍 7. Position, Size fi Padding</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-04.png"
-alt="PixelLab position size padding tools"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 4 — Position, Relative Position, Size fi Padding.
-</div>
-</div>
-
-<div class="tool">
-<h3>Position</h3>
-<p>Object tokko bakka barbaaddeetti sochoosuuf fayyada.</p>
-<p><b>→ Text filadhu → Position → bakka isaa sirreessi.</b></p>
-</div>
-
-<div class="tool">
-<h3>Relative Position</h3>
-<p>Object tokko canvas irratti gidduu, bitaa, mirga, gubbaa ykn jala qindeessuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Size</h3>
-<p>Text ykn object guddisuu fi xiqqeessuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Padding</h3>
-<p>Naannoo keessaa fi fageenya object tokkoo sirreessuuf.</p>
-</div>
-</section>
-
-<!-- FONT AND STYLE -->
-<section class="card">
-<h2>🔠 8. Font, Style fi Text Background</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-05.png"
-alt="PixelLab font style opacity rotate tools"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 5 — Opacity, Rotate, Mask, Font, Style fi Curve.
-</div>
-</div>
-
-<div class="tool">
-<h3>Font</h3>
-<p>
-Font jechuun boca qubee barruu ittiin mul'atuudha.
-Font Bold, Thin, Modern ykn Handwriting filachuu dandeessa.
-</p>
-<p><b>→ Text filadhu → Font → Font barbaadde filadhu.</b></p>
-</div>
-
-<div class="tool">
-<h3>Style</h3>
-<p>
-Barruu jabaa (Bold), italics ykn style biroo gochuuf fayyada.
-</p>
-</div>
-
-<div class="tool">
-<h3>Curve</h3>
-<p>
-Barruu akka marsaa ykn qaxxaamuraan mul'atu gochuuf fayyada.
-</p>
-</div>
-
-<div class="tool">
-<h3>Opacity</h3>
-<p>
-Opacity jechuun ifa object tokkoo hir'isuu ykn dabaluudha.
-100% jechuun guutumaan mul'ata; yoo hir'iste immoo ni dukkanaa'a.
-</p>
-</div>
-
-<div class="tool">
-<h3>Rotate</h3>
-<p>Text ykn object naanneessuuf fayyada.</p>
-</div>
-
-<div class="tool">
-<h3>Mask</h3>
-<p>Akkaataa wanti tokko itti mul'atu jijjiiruuf gargaaruu danda'a.</p>
-</div>
-</section>
-
-<!-- BACKGROUND ALIGNMENT -->
-<section class="card">
-<h2>🎨 9. Background, Align fi Spacing</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-06.png"
-alt="PixelLab background align spacing stroke shadow"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 6 — Background, Align, Spacing, Stroke fi Shadow.
-</div>
-</div>
-
-<div class="tool">
-<h3>Background</h3>
-<p>
-Background jechuun duubbee design keeti.
-Halluu tokko ykn suuraa background godhachuu dandeessa.
-</p>
-<p><b>→ Background → Color → Halluu filadhu.</b></p>
-</div>
-
-<div class="tool">
-<h3>Align</h3>
-<p>
-Barruu gara bitaa, gidduu ykn mirga qindeessuuf fayyada.
-</p>
-</div>
-
-<div class="tool">
-<h3>Spacing</h3>
-<p>
-Fageenya qubee tokkoo fi qubee itti aanu gidduu jiru sirreessa.
-</p>
-</div>
-
-<div class="tool">
-<h3>Line Spacing</h3>
-<p>
-Fageenya sararoota barruu gidduu jiru sirreessa.
-</p>
-</div>
-</section>
-
-<!-- STROKE SHADOW -->
-<section class="card">
-<h2>✨ 10. Stroke fi Shadow</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-07.png"
-alt="PixelLab inner shadow emboss perspective effects"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 7 — Inner Shadow, Emboss, Perspective fi 3D Effects.
-</div>
-</div>
-
-<div class="tool">
-<h3>Stroke</h3>
-<p>
-Stroke jechuun sarara naannoo barruu ykn object irratti dabalamudha.
-Barruu background irraa adda baasuuf gargaara.
-</p>
-<p><b>→ Text filadhu → Stroke → Enable → Color fi Width filadhu.</b></p>
-</div>
-
-<div class="tool">
-<h3>Shadow</h3>
-<p>
-Shadow jechuun gaaddisa barruu ykn object irratti uumuudha.
-Barruun akka ol ka'ee mul'atu taasisa.
-</p>
-<p><b>→ Text filadhu → Shadow → Enable → Color, Blur fi Opacity sirreessi.</b></p>
-</div>
-
-<div class="tool">
-<h3>Inner Shadow</h3>
-<p>Gaaddisa gara keessaa object irratti uuma.</p>
-</div>
-
-<div class="tool">
-<h3>Emboss</h3>
-<p>Object irratti miira ol ka'uu ykn gadi seenuu fakkeessa.</p>
-</div>
-
-<div class="tool">
-<h3>3D Text</h3>
-<p>Barruu akka boca sadii-dimension qabu fakkeessa.</p>
-</div>
-
-<div class="warning">
-Hubachiisa: Effects baay'ee walitti hin makiin.
-Design qulqulluu fi dubbifamuu salphaa ta'e filadhu.
-</div>
-</section>
-
-<!-- SHAPES -->
-<section class="card">
-<h2>🔷 11. Shapes, Stickers, Import fi Draw</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-08.png"
-alt="PixelLab stickers import draw shapes arrow"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 8 — Stickers, Import, Draw, Shapes fi Arrow.
-</div>
-</div>
-
-<div class="tool">
-<h3>Stickers</h3>
-<p>Mallattoolee fi fakkiiwwan xixiqqoo design irratti dabaluuf.</p>
-</div>
-
-<div class="tool">
-<h3>Import</h3>
-<p>Suuraa ykn faayila gallery keessaa gara design keetti galchuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Draw</h3>
-<p>Sarara ykn fakkii harka keetiin kaasuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Shapes</h3>
-<p>Circle, Rectangle, Square fi bocaalee biroo uumuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Arrow</h3>
-<p>
-Xiyya agarsiisu uumuuf fayyada. Fakkeenyaaf, wanta tokko
-design irratti xiyyeeffachiisuuf.
-</p>
-</div>
-</section>
-
-<!-- IMAGE TOOLS -->
-<section class="card">
-<h2>🖼️ 12. Image Tools fi Image Size</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-09.png"
-alt="PixelLab transparent image size crop gallery camera"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 9 — Transparent, Image Size, Crop, Image, Gallery fi Camera.
-</div>
-</div>
-
-<div class="tool">
-<h3>Transparent</h3>
-<p>Background duwwaa ykn ifa hin qabne fayyadamuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Image Size</h3>
-<p>Guddina fi dheerina canvas sirreessuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Crop</h3>
-<p>Suuraa keessaa kutaa barbaadde qofa murteeffachuuf.</p>
-</div>
-
-<div class="tool">
-<h3>Image</h3>
-<p>Suuraa design keessa jiru gulaaluuf.</p>
-</div>
-
-<div class="tool">
-<h3>From Gallery</h3>
-<p>Suuraa bilbila kee keessa jiru filachuuf.</p>
-</div>
-
-<div class="tool">
-<h3>From Camera</h3>
-<p>Kaameraadhaan suuraa haaraa kaasuuf.</p>
-</div>
-</section>
-
-<!-- LAYERS -->
-<section class="card">
-<h2>📚 13. Layers fi Object Management</h2>
-
-<div class="screenshot">
-<img src="assets/pixellab-10.png"
-alt="PixelLab layers panel"
-onclick="openImage(this.src)">
-<div class="image-caption">
-Suuraa 10 — Layers Panel fi Objects.
-</div>
-</div>
-
-<p>
-Layers jechuun wantoota design kee keessa jiran tarreeffamanii
-agarsiisudha. Text, shapes, background fi images adda addaan to'achuu dandeessa.
-</p>
-
-<div class="arrow-note">
-<b>→ Layers tuqi:</b> Tarree objects bani.
-<br>
-<b>→ Lock:</b> Object akka hin sochoone taasisa.
-<br>
-<b>→ Edit:</b> Object filatame gulaali.
-<br>
-<b>→ Eye:</b> Object dhoksi ykn deebisii mul'isi.
-<br>
-<b>→ Trash:</b> Object haqi.
-<br>
-<b>→ Drag:</b> Tartiiba layers jijjiiri.
-</div>
-
-<div class="note">
-Yoo Text kee suuraa duuba bade, Layers fayyadamuun
-Text sana gara fuulduraatti fiduu dandeessa.
-</div>
-</section>
-
-<!-- DESIGN PRINCIPLES -->
-<section class="card">
-<h2>📐 14. Seerota Bu'uuraa Graphic Design</h2>
-
-<div class="tool">
-<h3>1. Typography</h3>
-<p>Font sirrii fi dubbifamuu salphaa filachuu.</p>
-</div>
-
-<div class="tool">
-<h3>2. Color</h3>
-<p>Halluu wal-simu filachuu. Design tokko keessatti halluu baay'ee hin fayyadamin.</p>
-</div>
-
-<div class="tool">
-<h3>3. Contrast</h3>
-<p>Text fi background gidduutti garaagarummaa gahaa qabaachuu.</p>
-</div>
-
-<div class="tool">
-<h3>4. Alignment</h3>
-<p>Wantoota design keessa jiran qindaa'inaan kaa'uu.</p>
-</div>
-
-<div class="tool">
-<h3>5. Spacing</h3>
-<p>Text fi images gidduutti bakka duwwaa gahaa dhiisuu.</p>
-</div>
-
-<div class="tool">
-<h3>6. Composition</h3>
-<p>Wantoota design keessa jiran akka sirnaan wal-siman qindeessuu.</p>
-</div>
-</section>
-
-<!-- PRACTICAL -->
-<section class="card assignment">
-<h2>🧪 15. Practical — Hojii Shaakalaa</h2>
-
-<p>
-Amma PixelLab banii poster salphaa KENA DESIGN hojjedhu.
-Tartiiba kana hordofi.
-</p>
-
-<ol>
-<li>PixelLab bani.</li>
-<li>New Project jalqabi.</li>
-<li>Background halluu cuquliisaa filadhu.</li>
-<li>Plus (+) tuqi → Text filadhu.</li>
-<li>“KENA DESIGN” barreessi.</li>
-<li>Font Bold filadhu.</li>
-<li>Text color adii godhi.</li>
-<li>Text giddu-galeessa kaa'i.</li>
-<li>Text biraa dabali: “Learn • Create • Design”.</li>
-<li>Shapes keessaa circle lama dabali.</li>
-<li>Stroke ykn Shadow xiqqoo itti dabali.</li>
-<li>Design kee sirriitti qindeessi.</li>
-<li>Menu (⋮) → Export Image → PNG → Save.</li>
-</ol>
-
-<h3>Fakkeenya Design</h3>
-
-<div class="poster">
-  <h2>KENA DESIGN</h2>
-  <p>LEARN • CREATE • DESIGN</p>
-  <p>GRAPHIC DESIGN COURSE</p>
-</div>
-
-<div class="note">
-<b>Kaayyoo shaakalaa:</b> Poster kee qulqulluu, dubbifamuu
-salphaa fi halluu wal-simu qabaachuu qaba.
-</div>
-</section>
-
-<!-- ASSIGNMENT -->
-<section class="card">
-<h2>📝 16. Assignment — Hojii Manaa</h2>
-
-<p>
-PixelLab fayyadamuun poster mata-duree
-<b>“KENA DESIGN — Learn • Create • Design”</b> jedhu hojjedhu.
-</p>
-
-<h3>Ulaagaalee Assignment</h3>
-<ul>
-<li>Background halluu tokko filadhu.</li>
-<li>Title “KENA DESIGN” dabali.</li>
-<li>Font Bold fayyadami.</li>
-<li>Halluu Text fi Background wal-faallessu filadhu.</li>
-<li>Shape tokko ykn lama dabali.</li>
-<li>Shadow ykn Stroke yoo barbaachise fayyadami.</li>
-<li>Design kee PNG godhii kuusi.</li>
-</ul>
-
-<h3>Final Check</h3>
-<ul>
-<li>Title koo ifa dhaa?</li>
-<li>Font koo dubbifamuu salphaa dhaa?</li>
-<li>Halluun koo wal-simaa?</li>
-<li>Wantoonni design keessa jiran sirnaan qindaa'anii?</li>
-<li>Design koo PNG godhee kuuseeraa?</li>
-</ul>
-</section>
-
-<!-- QUIZ -->
-<section class="card" id="lessonQuiz">
-<h2>🧠 17. Lesson 1 Quiz — Of Qori</h2>
-
-<p>
-Gaaffilee armaan gadii deebisi. Gaaffii tokkoof deebii sirrii tokko filadhu.
-</p>
-
-<div class="progress">
-<div id="quizProgress"></div>
-</div>
-
-<form id="quizForm">
-
-<div class="quiz-question">
-<b>1. Graphic Design jechuun maal jechuudha?</b>
-<label><input type="radio" name="q1" value="a"> A. Tapha taphachuu</label>
-<label><input type="radio" name="q1" value="b"> B. Barruu, halluu fi suuraa fayyadamuun ergaa dabarsuu</label>
-<label><input type="radio" name="q1" value="c"> C. Music dhaggeeffachuu</label>
-</div>
-
-<div class="quiz-question">
-<b>2. PixelLab maal hojjechuuf fayyada?</b>
-<label><input type="radio" name="q2" value="a"> A. Design hojjechuuf</label>
-<label><input type="radio" name="q2" value="b"> B. Nyaata bilcheessuuf</label>
-<label><input type="radio" name="q2" value="c"> C. Bilbila suphuuf</label>
-</div>
-
-<div class="quiz-question">
-<b>3. Text haaraa dabaluuf maal tuqna?</b>
-<label><input type="radio" name="q3" value="a"> A. Delete</label>
-<label><input type="radio" name="q3" value="b"> B. Save</label>
-<label><input type="radio" name="q3" value="c"> C. Plus (+) → Text</label>
-</div>
-
-<div class="quiz-question">
-<b>4. Font jechuun maal jechuudha?</b>
-<label><input type="radio" name="q4" value="a"> A. Background</label>
-<label><input type="radio" name="q4" value="b"> B. Boca fi akkaataa qubee</label>
-<label><input type="radio" name="q4" value="c"> C. Suuraa</label>
-</div>
-
-<div class="quiz-question">
-<b>5. Shadow maalif fayyada?</b>
-<label><input type="radio" name="q5" value="a"> A. Gaaddisa uumuuf</label>
-<label><input type="radio" name="q5" value="b"> B. Suuraa haquuf</label>
-<label><input type="radio" name="q5" value="c"> C. Appii cufuuf</label>
-</div>
-
-<div class="quiz-question">
-<b>6. Stroke jechuun maal?</b>
-<label><input type="radio" name="q6" value="a"> A. Music</label>
-<label><input type="radio" name="q6" value="b"> B. Background</label>
-<label><input type="radio" name="q6" value="c"> C. Sarara naannoo Text irratti dabalu</label>
-</div>
-
-<div class="quiz-question">
-<b>7. Suuraa gallery keessaa galchuuf maal fayyadamna?</b>
-<label><input type="radio" name="q7" value="a"> A. Undo</label>
-<label><input type="radio" name="q7" value="b"> B. From Gallery / Import</label>
-<label><input type="radio" name="q7" value="c"> C. Exit</label>
-</div>
-
-<div class="quiz-question">
-<b>8. Design xumurame baasuu (export) kan dandeessisu kami?</b>
-<label><input type="radio" name="q8" value="a"> A. Menu (⋮) → Export Image</label>
-<label><input type="radio" name="q8" value="b"> B. Delete</label>
-<label><input type="radio" name="q8" value="c"> C. Rotate</label>
-</div>
-
-<div class="quiz-question">
-<b>9. Layers maal to'ata?</b>
-<label><input type="radio" name="q9" value="a"> A. Sagalee</label>
-<label><input type="radio" name="q9" value="b"> B. Internet</label>
-<label><input type="radio" name="q9" value="c"> C. Objects design keessa jiran</label>
-</div>
-
-<div class="quiz-question">
-<b>10. Design qulqulluu hojjechuuf maal gochuu qabna?</b>
-<label><input type="radio" name="q10" value="a"> A. Halluu baay'ee walitti makuu</label>
-<label><input type="radio" name="q10" value="b"> B. Font dubbifamuu salphaa fi qindaa'ina sirrii fayyadamuu</label>
-<label><input type="radio" name="q10" value="c"> C. Text hunda walitti tuuluu</label>
-</div>
-
-<button type="button" onclick="checkQuiz()">📊 Bu'aa Ilaali</button>
-<button type="reset" class="btn-blue" onclick="resetQuiz()">Irra Deebi'i</button>
-
-</form>
-
-<div id="quizResult"></div>
-</section>
-
-<!-- COMPLETE -->
-<section class="card">
-<h2>🏆 18. Lesson 1 Completed</h2>
-
-<p>
-Barnoota kana dubbistee, shaakala fi Assignment kee erga xumurte booda
-button armaan gadii tuqi.
-</p>
-
-<button onclick="markCompleted()" id="completeButton">
-✅ Mark Lesson as Completed
-</button>
-
-<p id="completeMsg"></p>
-
-<div class="note">
-Lesson 1 erga xumurte booda Lesson 2 — Font Haaraa PixelLab Keessatti
-itti fufuu dandeessa.
-</div>
-
-<a class="btn btn-blue" href="lesson2.html">➡️ Lesson 2 Bani</a>
-<a class="btn" href="dashboard.html">🏠 Dashboard Deebi'i</a>
-</section>
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <p class="tag">KENA DESIGN • COURSE 8</p>
+
+    <h1>🎨 Lesson 1</h1>
+
+    <h2>PixelLab</h2>
+
+    <p>
+      PixelLab fayyadamuun suuraa irratti barruu,
+      design fi poster hojjechuu baradhu.
+    </p>
+
+    <a class="btn primary" href="#lesson">
+      📚 Barnoota Jalqabi
+    </a>
+  </div>
+</div>
+
+<main id="lesson">
+
+  <div class="container">
+
+    <!-- INTRO -->
+    <section class="card">
+      <h2>📖 Lesson 1: PixelLab</h2>
+
+      <p>
+        Lesson kana keessatti PixelLab maal akka ta'e,
+        akkamitti itti fayyadamnu fi design salphaa
+        akkamitti hojjenne baranna.
+      </p>
+
+      <p style="margin-top:12px;">
+        PixelLab app design hojjechuuf baay'ee fayyaduudha.
+        Keessattuu barruu suuraa irratti barreessuu,
+        poster, logo fi social media design hojjechuuf ni fayyada.
+      </p>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="card">
+      <h2>🎥 Video Lesson</h2>
+
+      <p>
+        Video kana ilaali. Sana booda tartiiba barnootaa
+        armaan gadii hordofi.
+      </p>
+
+      <div class="video">
+        <iframe
+          src="https://www.youtube.com/embed/OuPJGRQSt3k"
+          title="KENA DESIGN PixelLab Lesson 1"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="card">
+      <h2>📱 PixelLab Buufadhu</h2>
+
+      <p>
+        Yoo PixelLab bilbila kee keessa hin jirre,
+        button armaan gadii fayyadamuun Google Play irraa
+        buufachuu dandeessa.
+      </p>
+
+      <a
+        class="btn primary"
+        href="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab"
+        target="_blank">
+        📲 PixelLab Buufadhu
+      </a>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="card">
+      <h2>🛠️ PixelLab Tools</h2>
+
+      <div class="tool">
+        <strong>1. Text</strong>
+        <p>
+          Barruu haaraa design kee irratti galchuuf fayyadami.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>2. 3D Text</strong>
+        <p>
+          Barruu kee bifa 3D fakkaatuun hojjechuuf fayyada.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>3. Text Effects</strong>
+        <p>
+          Shadow, stroke fi effects garaagaraa barruu irratti dabali.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>4. Font</strong>
+        <p>
+          Akkaataa qubee barruu kee jijjiiri.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>5. Color</strong>
+        <p>
+          Halluu barruu kee filadhu.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>6. Stickers</strong>
+        <p>
+          Sticker garaagaraa design kee irratti dabali.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>7. Image Import</strong>
+        <p>
+          Suuraa bilbila kee keessa jiru gara PixelLab galchi.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>8. Draw</strong>
+        <p>
+          Harka keetiin wanta barbaadde design irratti kaasi.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>9. Background</strong>
+        <p>
+          Background design kee jijjiiri ykn halluu itti dabali.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>10. Save Project</strong>
+        <p>
+          Project kee gara fuulduraatti itti fufuuf save godhi.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>11. Background Removal</strong>
+        <p>
+          Background suuraa irraa haquuf fayyadami.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>12. Perspective / Warp</strong>
+        <p>
+          Suuraa ykn barruu bifa isaa jijjiiruuf fayyada.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>13. Image Effects</strong>
+        <p>
+          Effects garaagaraa suuraa kee irratti dabali.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>14. Layers</strong>
+        <p>
+          Wanti design keessa jiru tokko tokkoon to'achuuf fayyada.
+        </p>
+      </div>
+
+      <div class="tool">
+        <strong>15. Export / Save Image</strong>
+        <p>
+          Design xumurame gara suuraatti baasuuf fayyadami.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW TO -->
+    <section class="card">
+      <h2>📝 Tartiiba Design Hojjechuu</h2>
+
+      <ol>
+        <li>PixelLab bani.</li>
+        <li>New Project jalqabi.</li>
+        <li>Background filadhu.</li>
+        <li>Text dabali.</li>
+        <li>Font filadhu.</li>
+        <li>Halluu barruu jijjiiri.</li>
+        <li>Shadow ykn Stroke dabali.</li>
+        <li>Suuraa galchi.</li>
+        <li>Suuraa fi barruu sirreessi.</li>
+        <li>Design kee save/export godhi.</li>
+      </ol>
+    </section>
+
+    <!-- EXAMPLE -->
+    <section class="card">
+      <h2>🖼️ Fakkeenya Design</h2>
+
+      <p>
+        Fakkeenya design ilaaluuf suuraa armaan gadii tuqi.
+        Suuraan guddatee siif banama.
+      </p>
+
+      <div class="gallery">
+
+        <img
+          src="https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=900&q=80"
+          alt="Design example"
+          onclick="openModal(this.src)">
+
+        <img
+          src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80"
+          alt="Graphic design example"
+          onclick="openModal(this.src)">
+
+        <img
+          src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=80"
+          alt="Creative design example"
+          onclick="openModal(this.src)">
+
+      </div>
+    </section>
+
+    <!-- ASSIGNMENT -->
+    <section class="card assignment">
+      <h2>🎯 Assignment</h2>
+
+      <p>
+        Amma hojii kee hojjedhu.
+      </p>
+
+      <ul>
+        <li>PixelLab bani.</li>
+        <li>Background tokko filadhu.</li>
+        <li>“KENA DESIGN” jedhu barreessi.</li>
+        <li>Font bareedaa filadhu.</li>
+        <li>Halluu barruu jijjiiri.</li>
+        <li>Shadow ykn Stroke itti dabali.</li>
+        <li>Suuraa tokko itti dabali.</li>
+        <li>Design kee xumuri.</li>
+        <li>Suuraa sana save godhi.</li>
+      </ul>
+
+      <button
+        class="btn primary"
+        onclick="completeAssignment()">
+        ✅ Assignment Xumureera
+      </button>
+
+      <p
+        id="completedMessage"
+        style="display:none;color:#16e0a5;margin-top:15px;font-weight:bold;">
+        🎉 Gaarii! Assignment Lesson 1 xumurameera.
+      </p>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="card">
+      <h2>📌 Summary</h2>
+
+      <p>
+        Lesson 1 keessatti PixelLab bu'uura irraa baratte.
+        Amma Text, Font, Color, Image, Background, Effects,
+        Layers fi Export fayyadamuun design salphaa hojjechuu
+        dandeessa.
+      </p>
+    </section>
+
+    <!-- NEXT LESSON -->
+    <section>
+      <div class="lesson-next">
+
+        <p class="tag">KENA DESIGN • COURSE 8</p>
+
+        <h2>🎨 Lesson 1 Xumurteetta?</h2>
+
+        <p>
+          Yoo Lesson 1 xumurte, gara Lesson 2tti itti fufi.
+        </p>
+
+        <a
+          class="btn primary"
+          href="lesson2.html">
+          ➡️ Lesson 2tti Itti Fufi
+        </a>
+
+        <br>
+
+        <a
+          class="btn secondary"
+          href="dashboard.html">
+          🏠 Dashboard
+        </a>
+
+      </div>
+    </section>
+
+  </div>
 
 </main>
 
 <footer>
-<p>© KENA DESIGN — Learn • Create • Design</p>
-<p>Graphic Design Course | Lesson 1</p>
+  <p>© 2026 KENA DESIGN • Learning Platform</p>
 </footer>
 
-<!-- IMAGE VIEWER -->
-<div class="modal" id="imageModal" onclick="closeImage(event)">
-<span class="close" onclick="closeImage(event)">&times;</span>
-<img id="largeImage" src="" alt="PixelLab screenshot enlarged">
+<!-- IMAGE MODAL -->
+<div
+  class="modal"
+  id="imageModal"
+  onclick="closeModal()">
+
+  <span class="close">&times;</span>
+
+  <img
+    id="modalImage"
+    src=""
+    alt="Zoomed image"
+    onclick="event.stopPropagation()">
+
 </div>
 
 <script>
-// IMAGE ZOOM
-function openImage(src){
-  document.getElementById("largeImage").src=src;
-  document.getElementById("imageModal").classList.add("show");
-  document.body.style.overflow="hidden";
-}
 
-function closeImage(event){
-  if(
-    event.target.id==="imageModal" ||
-    event.target.classList.contains("close")
-  ){
-    document.getElementById("imageModal").classList.remove("show");
-    document.getElementById("largeImage").src="";
-    document.body.style.overflow="";
+  function openModal(src){
+    document.getElementById("modalImage").src = src;
+    document.getElementById("imageModal").style.display = "flex";
   }
-}
 
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){
-    document.getElementById("imageModal").classList.remove("show");
-    document.body.style.overflow="";
+  function closeModal(){
+    document.getElementById("imageModal").style.display = "none";
   }
-});
 
-// QUIZ ANSWERS
-const correctAnswers={
-  q1:"b",
-  q2:"a",
-  q3:"c",
-  q4:"b",
-  q5:"a",
-  q6:"c",
-  q7:"b",
-  q8:"a",
-  q9:"c",
-  q10:"b"
-};
+  function completeAssignment(){
 
-// QUIZ PROGRESS
-document.getElementById("quizForm").addEventListener("change",function(){
-  let answered=0;
-  for(let i=1;i<=10;i++){
-    if(document.querySelector('input[name="q'+i+'"]:checked')){
-      answered++;
-    }
-  }
-  document.getElementById("quizProgress").style.width=
-    (answered*10)+"%";
-});
-
-// CHECK QUIZ
-function checkQuiz(){
-  let score=0;
-  let unanswered=[];
-
-  for(let i=1;i<=10;i++){
-    let selected=document.querySelector(
-      'input[name="q'+i+'"]:checked'
+    localStorage.setItem(
+      "kena_lesson1_assignment",
+      "completed"
     );
 
-    if(!selected){
-      unanswered.push(i);
-    }else if(selected.value===correctAnswers["q"+i]){
-      score++;
+    document.getElementById(
+      "completedMessage"
+    ).style.display = "block";
+  }
+
+  window.onload = function(){
+
+    if(
+      localStorage.getItem(
+        "kena_lesson1_assignment"
+      ) === "completed"
+    ){
+
+      document.getElementById(
+        "completedMessage"
+      ).style.display = "block";
     }
-  }
 
-  const result=document.getElementById("quizResult");
-  result.style.display="block";
+  };
 
-  if(unanswered.length>0){
-    result.innerHTML=
-      "⚠️ Gaaffii hunda deebisi. Gaaffii hin deebifne: "+
-      unanswered.join(", ");
-    return;
-  }
-
-  let percent=score*10;
-  let message="";
-
-  if(score>=8){
-    message="Baay'ee gaarii! Barnoota kana sirriitti hubatte.";
-  }else if(score>=5){
-    message="Gaarii! Note kee irra deebi'ii dubbisi.";
-  }else{
-    message="Irra deebi'ii note dubbisi; booda quiz kana hojjedhu.";
-  }
-
-  result.innerHTML=
-    "<h3>Bu'aa kee: "+score+"/10 ("+percent+"%)</h3>"+
-    "<p>"+message+"</p>";
-}
-
-// RESET QUIZ
-function resetQuiz(){
-  document.getElementById("quizResult").style.display="none";
-  document.getElementById("quizProgress").style.width="0%";
-}
-
-// COMPLETE LESSON
-function markCompleted(){
-  localStorage.setItem(
-    "graphic_design_lesson1_completed","true"
-  );
-
-  localStorage.setItem(
-    "completed_graphic_design_lesson_1","true"
-  );
-
-  const msg=document.getElementById("completeMsg");
-  msg.textContent="✅ Lesson 1 xumurameera! Baga gammaddan.";
-  msg.style.color="#32d583";
-
-  const button=document.getElementById("completeButton");
-  button.textContent="✓ Lesson 1 Completed";
-  button.style.background="#1f9d68";
-  button.style.color="white";
-}
-
-// RESTORE COMPLETION STATUS
-window.addEventListener("DOMContentLoaded",function(){
-  const done=
-    localStorage.getItem("completed_graphic_design_lesson_1");
-
-  if(done==="true"){
-    document.getElementById("completeMsg").textContent=
-      "✅ Lesson 1 duraan xumurameera.";
-
-    const button=document.getElementById("completeButton");
-    button.textContent="✓ Lesson 1 Completed";
-    button.style.background="#1f9d68";
-    button.style.color="white";
-  }
-});
 </script>
 
 </body>

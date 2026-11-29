@@ -680,6 +680,34 @@ function loadStudent(){
   const courseList = document.getElementById("courseList");
   courseList.replaceChildren();
 
+  // Yoo courses duwwaa ta'e, student.course fayyadami.
+  let studentCourses = [];
+
+  if(Array.isArray(student.courses) && student.courses.length > 0){
+    studentCourses = student.courses.map(normalize);
+  }else if(course){
+    studentCourses = [course];
+  }
+
+  const availableCourses = courses.filter(item =>
+    studentCourses.includes(normalize(item.id)) ||
+    studentCourses.includes(normalize(item.title))
+  );
+
+  if(availableCourses.length === 0){
+    const notice = document.createElement("div");
+    notice.className = "notice";
+    notice.textContent =
+      "Course kee hin argamne. Admin waliin dubbadhu.";
+    courseList.appendChild(notice);
+    return;
+  }
+
+  availableCourses.forEach(item => {
+    courseList.appendChild(createCourseCard(item));
+  });
+}
+
   /*
     Barataan course tokko qofa qaba yoo ta'e,
     course isaa qofa agarsiisi.
